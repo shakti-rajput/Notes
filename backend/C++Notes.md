@@ -980,3 +980,36 @@ There are three common ways to prevent objects from being copied:
 | Can be null? | Yes, `nullptr` | Must refer to a valid object |
 | Can refer to another variable later? | Yes, by reassigning the pointer | No, the reference remains bound to its original object |
 | Can modify the original? | Yes, through `*p`, if permitted | Yes, through `r`, if permitted |
+
+
+
+
+int* a; - pointer(address)
+int& a; - reference(other name)
+when u pass this way any variable u dont cpoy to other variable u just refer it.  (IntBuffer& other)
+explicit IntBuffer(std::size_t size) : m_size(size), m_data(new int[size]{}) {} 
+Rule of 3 -
+~IntBuffer() {delete[] m_data;} //Destructor
+IntBuffer(const IntBuffer& other): m_size(size), m_data(new int[other.m_size]){
+    std::copy(other.m_data, other.m_data + other.m_size 
+} // 
+
+IntBuffer& operator= (const IntBuffer& other){
+
+}
+
+auto s1 = std::make_unique<Sensor>();
+
+auto p1 = std::make_shared<int>(100);
+auto p2 = p1; // Share ownership
+std::cout << p1.use_count() << '\n'; // 2
+
+std::weak_ptr<int> weak;
+auto shared = std::make_shared<int>(42);
+weak = shared; // Does not increase the owning count
+ if (auto locked = weak.lock())
+
+
+ class Circle : public Shape {
+ 
+ }
